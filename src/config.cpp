@@ -829,7 +829,7 @@ namespace config {
     _CONVERT_(per_client);
     _CONVERT_(shared);
 #undef _CONVERT_
-    return video_t::virtual_display_mode_e::per_client;  // Default to virtual display when unspecified
+    return video_t::virtual_display_mode_e::disabled;  // Default to disabled when unspecified
   }
 
   video_t::virtual_display_layout_e virtual_display_layout_from_view(const ::std::string_view value) {
@@ -931,7 +931,7 @@ namespace config {
     {},  // adapter_pnp_id
     {},  // output_name
 
-    video_t::virtual_display_mode_e::per_client,  // virtual_display_mode
+    video_t::virtual_display_mode_e::disabled,  // virtual_display_mode
     video_t::virtual_display_layout_e::exclusive,  // virtual_display_layout
     true,  // virtual_display_keep_while_paused
 

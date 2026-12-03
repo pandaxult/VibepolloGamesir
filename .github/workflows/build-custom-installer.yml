@@ -1,0 +1,40 @@
+---
+name: Build Custom Windows Installer
+permissions: {}
+
+on:
+  workflow_dispatch:
+    inputs:
+      build_version:
+        description: Version string embedded in the custom installer.
+        required: false
+        type: string
+        default: '2.24.0'
+
+run-name: Build Custom Windows Installer ${{ github.ref_name }} (${{ inputs.build_version || '2.24.0' }})
+
+concurrency:
+  group: "${{ github.workflow }}-${{ github.ref }}"
+  cancel-in-progress: false
+
+jobs:
+  build-windows:
+    name: Build VibepolloSetup.exe and Vibepollo.msi
+    permissions:
+      contents: read
+      actions: read
+    uses: ./.github/workflows/ci-windows.yml
+    with:
+      use_self_hosted: false
+      build_only: false
+      build_tests: false
+      release_commit: ${{ github.sha }}
+      release_version: ${{ inputs.build_version || '2.24.0' }}
+      release_tag: ''
+      symbol_product_name: Vibepollo
+      symbol_release_prefix: polo
+      publish_symbols: false
+      upload_symbols_artifact: false
+      require_signpath_signing: false
+      require_truehdr_runtime: false
+      daily_unsigned: false

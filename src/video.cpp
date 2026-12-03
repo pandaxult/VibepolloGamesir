@@ -367,9 +367,8 @@ namespace video {
                          << "'. Retrying without changing the capture target.";
         wait_start = {};
         pending_virtual_name.clear();
-        // A readiness timeout must not authorize capture of index zero (often
-        // a physical display). Return to the caller's cancellable retry loop.
-        return false;
+        // Allow Windows Duplicate/Clone fallback where DXGI merges the virtual output onto the primary display.
+        return true;
       }
 
       return false;

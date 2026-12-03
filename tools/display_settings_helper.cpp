@@ -6167,9 +6167,6 @@ namespace {
       }
       if (overrides_configured_rate) {
         std::vector<std::chrono::milliseconds> reapply_delays {750ms};
-        if (state.last_cfg && state.last_cfg->m_hdr_state) {
-          reapply_delays = {750ms, 2500ms, 5500ms};
-        }
         state.schedule_delayed_reapply(std::move(reapply_delays));
       }
       BOOST_LOG(success ? info : warning)
