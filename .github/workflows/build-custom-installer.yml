@@ -1,4 +1,5 @@
 ---
+# Custom Windows installer build workflow
 name: Build Custom Windows Installer
 permissions: {}
 
